@@ -1,0 +1,1224 @@
+{
+  "$schema": "https://dev-all.com/schema.json",
+  "description": "Large Yarn workspaces monorepo hosting the React codebase, a React Compiler toolchain, and many example fixtures. Primary dev targets include a Next.js playground and multiple CRA/Node/Parcel fixtures, plus watch-based compiler/runtime tooling. Services span Next.js, react-scripts, nodemon, and Parcel; some fixtures expose clients on port 3001.",
+  "dashboard": {
+    "port": 7777,
+    "websocketPort": 9082,
+    "openBrowser": true,
+    "projectName": "React Monorepo",
+    "emoji": "⚛️",
+    "description": "React core, compiler runtime, and fixtures with a Next.js playground and multiple dev/test targets."
+  },
+  "services": [
+    {
+      "id": "playground",
+      "name": "Playground (Next.js) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "compiler/apps/playground",
+      "autostart": "true",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "compiler-dev",
+      "name": "Compiler Workspace Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "compiler",
+      "secondary": true,
+      "icon": "Server"
+    },
+    {
+      "id": "attr-behavior-dev",
+      "name": "Fixture: attribute-behavior (CRA) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/attribute-behavior",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "cpu-demo-dev",
+      "name": "Fixture: concurrent/time-slicing (CRA) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/concurrent/time-slicing",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "react-fixtures-dev",
+      "name": "Fixture: dom (CRA) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/dom",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "expiration-dev",
+      "name": "Fixture: expiration (CRA) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/expiration",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "fiber-debugger-dev",
+      "name": "Fixture: fiber-debugger (CRA) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/fiber-debugger",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "react-ssr-fizz-dev",
+      "name": "Fixture: fizz (SSR) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/fizz",
+      "icon": "Server"
+    },
+    {
+      "id": "flight-dev",
+      "name": "Fixture: flight (RSC) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/flight",
+      "icon": "Server"
+    },
+    {
+      "id": "flight-esm-dev",
+      "name": "Fixture: flight-esm Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/flight-esm",
+      "icon": "Server"
+    },
+    {
+      "id": "flight-parcel-dev",
+      "name": "Fixture: flight-parcel (Parcel) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/flight-parcel",
+      "icon": "Layout"
+    },
+    {
+      "id": "nesting-dev",
+      "name": "Fixture: nesting (CRA) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/nesting",
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "ssr-dev",
+      "name": "Fixture: ssr (client/server) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/ssr",
+      "port": 3001,
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "ssr2-dev",
+      "name": "Fixture: ssr2 (SSR) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/ssr2",
+      "icon": "Server"
+    },
+    {
+      "id": "stacks-dev",
+      "name": "Fixture: stacks (http-server) Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/stacks",
+      "icon": "Server"
+    },
+    {
+      "id": "view-transition-dev",
+      "name": "Fixture: view-transition Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "fixtures/view-transition",
+      "port": 3001,
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "react-mcp-server-dev",
+      "name": "react-mcp-server Dev",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "compiler/packages/react-mcp-server",
+      "icon": "Server"
+    }
+  ],
+  "commands": [
+    {
+      "id": "playground-build-compiler",
+      "name": "Playground: build:compiler",
+      "description": "Build the React compiler and runtime used by the playground.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:compiler"
+      ],
+      "cwd": "compiler/apps/playground",
+      "icon": "Package"
+    },
+    {
+      "id": "playground-build",
+      "name": "Playground: build",
+      "description": "Build compiler artifacts and Next.js app for the playground.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/apps/playground",
+      "icon": "Package"
+    },
+    {
+      "id": "playground-lint",
+      "name": "Playground: lint",
+      "description": "Run Next.js lint for the playground app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "compiler/apps/playground",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "playground-test",
+      "name": "Playground: test",
+      "description": "Run Playwright tests for the playground.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/apps/playground",
+      "icon": "TestTube"
+    },
+    {
+      "id": "compiler-build",
+      "name": "Compiler: build all workspaces",
+      "description": "Run build across all workspaces.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler",
+      "icon": "Package"
+    },
+    {
+      "id": "compiler-test",
+      "name": "Compiler: test all workspaces",
+      "description": "Run tests across all workspaces.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler",
+      "icon": "TestTube"
+    },
+    {
+      "id": "compiler-eslint-docs",
+      "name": "Compiler: eslint-docs",
+      "description": "Build babel-plugin and generate ESLint rule docs.",
+      "command": "npm",
+      "args": [
+        "run",
+        "eslint-docs"
+      ],
+      "cwd": "compiler",
+      "icon": "Package"
+    },
+    {
+      "id": "babel-plugin-react-compiler-build",
+      "name": "babel-plugin-react-compiler: build",
+      "description": "Build the Babel plugin for the React compiler.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/babel-plugin-react-compiler",
+      "icon": "Package"
+    },
+    {
+      "id": "babel-plugin-react-compiler-test",
+      "name": "babel-plugin-react-compiler: test",
+      "description": "Run tests for the Babel plugin (includes linking runtime and snapshots).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/babel-plugin-react-compiler",
+      "icon": "TestTube"
+    },
+    {
+      "id": "babel-plugin-react-compiler-lint",
+      "name": "babel-plugin-react-compiler: lint",
+      "description": "ESLint on plugin source.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "compiler/packages/babel-plugin-react-compiler",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "eslint-plugin-react-compiler-build",
+      "name": "eslint-plugin-react-compiler: build",
+      "description": "Build the ESLint plugin for React compiler.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/eslint-plugin-react-compiler",
+      "icon": "Package"
+    },
+    {
+      "id": "eslint-plugin-react-compiler-test",
+      "name": "eslint-plugin-react-compiler: test",
+      "description": "Run tests for the ESLint plugin.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/eslint-plugin-react-compiler",
+      "icon": "TestTube"
+    },
+    {
+      "id": "make-read-only-util-build",
+      "name": "make-read-only-util: build",
+      "description": "Build the read-only util package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/make-read-only-util",
+      "icon": "Package"
+    },
+    {
+      "id": "make-read-only-util-test",
+      "name": "make-read-only-util: test",
+      "description": "Run tests for make-read-only-util.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/make-read-only-util",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-compiler-healthcheck-build",
+      "name": "react-compiler-healthcheck: build",
+      "description": "Build the healthcheck package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/react-compiler-healthcheck",
+      "icon": "Package"
+    },
+    {
+      "id": "react-compiler-healthcheck-test",
+      "name": "react-compiler-healthcheck: test",
+      "description": "Run tests (no-op).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/react-compiler-healthcheck",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-compiler-runtime-build",
+      "name": "react-compiler-runtime: build",
+      "description": "Build the React compiler runtime.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/react-compiler-runtime",
+      "icon": "Package"
+    },
+    {
+      "id": "react-compiler-runtime-test",
+      "name": "react-compiler-runtime: test",
+      "description": "Run tests (no-op).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/react-compiler-runtime",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-forgive-build",
+      "name": "react-forgive: build",
+      "description": "Build the react-forgive extension.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/react-forgive",
+      "icon": "Package"
+    },
+    {
+      "id": "react-forgive-build-compiler",
+      "name": "react-forgive: build:compiler",
+      "description": "Build the Babel plugin (w/ dts) for react-forgive.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:compiler"
+      ],
+      "cwd": "compiler/packages/react-forgive",
+      "icon": "Package"
+    },
+    {
+      "id": "react-forgive-lint",
+      "name": "react-forgive: lint",
+      "description": "Run lint (no tests).",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "compiler/packages/react-forgive",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "react-forgive-test",
+      "name": "react-forgive: test",
+      "description": "Run VS Code extension tests.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/react-forgive",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-forgive-server-build",
+      "name": "react-forgive-server: build",
+      "description": "Build the react-forgive server with Rollup.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/react-forgive/server",
+      "icon": "Package"
+    },
+    {
+      "id": "react-forgive-server-test",
+      "name": "react-forgive-server: test",
+      "description": "Run tests (no-op).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/react-forgive/server",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-mcp-server-build",
+      "name": "react-mcp-server: build",
+      "description": "Build the MCP server.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/react-mcp-server",
+      "icon": "Package"
+    },
+    {
+      "id": "react-mcp-server-test",
+      "name": "react-mcp-server: test",
+      "description": "Run tests (no-op).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/react-mcp-server",
+      "icon": "TestTube"
+    },
+    {
+      "id": "snap-build",
+      "name": "snap: build",
+      "description": "Build snap and runtime artifacts.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "compiler/packages/snap",
+      "icon": "Package"
+    },
+    {
+      "id": "snap-test",
+      "name": "snap: test",
+      "description": "Run tests (no-op).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "compiler/packages/snap",
+      "icon": "TestTube"
+    },
+    {
+      "id": "fixtures-art-build",
+      "name": "fixtures/art: build",
+      "description": "Bundle with webpack.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/art",
+      "icon": "Package"
+    },
+    {
+      "id": "attribute-behavior-build",
+      "name": "attribute-behavior: build",
+      "description": "Build CRA app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/attribute-behavior",
+      "icon": "Package"
+    },
+    {
+      "id": "attribute-behavior-test",
+      "name": "attribute-behavior: test",
+      "description": "Run CRA tests in jsdom.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/attribute-behavior",
+      "icon": "TestTube"
+    },
+    {
+      "id": "cpu-demo-build",
+      "name": "concurrent/time-slicing: build",
+      "description": "Build CRA demo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/concurrent/time-slicing",
+      "icon": "Package"
+    },
+    {
+      "id": "cpu-demo-test",
+      "name": "concurrent/time-slicing: test",
+      "description": "Run CRA tests in jsdom.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/concurrent/time-slicing",
+      "icon": "TestTube"
+    },
+    {
+      "id": "dom-fixtures-build",
+      "name": "dom fixtures: build",
+      "description": "Build CRA app and copy SPA fallback.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/dom",
+      "icon": "Package"
+    },
+    {
+      "id": "dom-fixtures-test",
+      "name": "dom fixtures: test",
+      "description": "Run CRA tests in jsdom.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/dom",
+      "icon": "TestTube"
+    },
+    {
+      "id": "expiration-build",
+      "name": "expiration: build",
+      "description": "Build CRA app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/expiration",
+      "icon": "Package"
+    },
+    {
+      "id": "expiration-test",
+      "name": "expiration: test",
+      "description": "Run CRA tests in jsdom.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/expiration",
+      "icon": "TestTube"
+    },
+    {
+      "id": "fiber-debugger-build",
+      "name": "fiber-debugger: build",
+      "description": "Build CRA app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/fiber-debugger",
+      "icon": "Package"
+    },
+    {
+      "id": "fizz-build",
+      "name": "fizz: build",
+      "description": "Build SSR demo bundles.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/fizz",
+      "icon": "Package"
+    },
+    {
+      "id": "fizz-test",
+      "name": "fizz: test",
+      "description": "Run Playwright tests for fizz.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/fizz",
+      "icon": "TestTube"
+    },
+    {
+      "id": "flight-build",
+      "name": "flight: build",
+      "description": "Build flight demo artifacts.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/flight",
+      "icon": "Package"
+    },
+    {
+      "id": "flight-test",
+      "name": "flight: test",
+      "description": "Run Playwright tests for flight.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/flight",
+      "icon": "TestTube"
+    },
+    {
+      "id": "flight-parcel-build",
+      "name": "flight-parcel: build",
+      "description": "Build with Parcel.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/flight-parcel",
+      "icon": "Package"
+    },
+    {
+      "id": "nesting-build",
+      "name": "nesting: build",
+      "description": "Build nesting demo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/nesting",
+      "icon": "Package"
+    },
+    {
+      "id": "owner-stacks-build",
+      "name": "owner-stacks: build",
+      "description": "Build CRA app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/owner-stacks",
+      "icon": "Package"
+    },
+    {
+      "id": "owner-stacks-test",
+      "name": "owner-stacks: test",
+      "description": "Run CRA tests.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/owner-stacks",
+      "icon": "TestTube"
+    },
+    {
+      "id": "browserify-dev-build",
+      "name": "packaging/browserify/dev: build",
+      "description": "Build Browserify dev fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/browserify/dev",
+      "icon": "Package"
+    },
+    {
+      "id": "browserify-prod-build",
+      "name": "packaging/browserify/prod: build",
+      "description": "Build Browserify production fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/browserify/prod",
+      "icon": "Package"
+    },
+    {
+      "id": "brunch-dev-build",
+      "name": "packaging/brunch/dev: build",
+      "description": "Build Brunch dev fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/brunch/dev",
+      "icon": "Package"
+    },
+    {
+      "id": "brunch-prod-build",
+      "name": "packaging/brunch/prod: build",
+      "description": "Build Brunch production fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/brunch/prod",
+      "icon": "Package"
+    },
+    {
+      "id": "rjs-dev-build",
+      "name": "packaging/rjs/dev: build",
+      "description": "Build RequireJS dev fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/rjs/dev",
+      "icon": "Package"
+    },
+    {
+      "id": "rjs-prod-build",
+      "name": "packaging/rjs/prod: build",
+      "description": "Build RequireJS production fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/rjs/prod",
+      "icon": "Package"
+    },
+    {
+      "id": "systemjs-dev-build",
+      "name": "packaging/systemjs-builder/dev: build",
+      "description": "Build SystemJS dev fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/systemjs-builder/dev",
+      "icon": "Package"
+    },
+    {
+      "id": "systemjs-prod-build",
+      "name": "packaging/systemjs-builder/prod: build",
+      "description": "Build SystemJS production fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/systemjs-builder/prod",
+      "icon": "Package"
+    },
+    {
+      "id": "webpack-dev-build",
+      "name": "packaging/webpack/dev: build",
+      "description": "Build Webpack dev fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/webpack/dev",
+      "icon": "Package"
+    },
+    {
+      "id": "webpack-prod-build",
+      "name": "packaging/webpack/prod: build",
+      "description": "Build Webpack production fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/webpack/prod",
+      "icon": "Package"
+    },
+    {
+      "id": "webpack-alias-dev-build",
+      "name": "packaging/webpack-alias/dev: build",
+      "description": "Build Webpack alias dev fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/webpack-alias/dev",
+      "icon": "Package"
+    },
+    {
+      "id": "webpack-alias-prod-build",
+      "name": "packaging/webpack-alias/prod: build",
+      "description": "Build Webpack alias production fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/packaging/webpack-alias/prod",
+      "icon": "Package"
+    },
+    {
+      "id": "ssr-build",
+      "name": "ssr: build",
+      "description": "Build client for SSR demo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/ssr",
+      "icon": "Package"
+    },
+    {
+      "id": "ssr-test",
+      "name": "ssr: test",
+      "description": "Run CRA tests in jsdom for SSR demo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/ssr",
+      "icon": "TestTube"
+    },
+    {
+      "id": "stacks-build",
+      "name": "stacks: build",
+      "description": "Transpile demo sources with Babel.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/stacks",
+      "icon": "Package"
+    },
+    {
+      "id": "view-transition-build",
+      "name": "view-transition: build",
+      "description": "Build CRA client for view-transition demo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/view-transition",
+      "icon": "Package"
+    },
+    {
+      "id": "view-transition-test",
+      "name": "view-transition: test",
+      "description": "Run CRA tests in jsdom for view-transition demo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "fixtures/view-transition",
+      "icon": "TestTube"
+    },
+    {
+      "id": "eslint-plugin-react-hooks-build-compiler",
+      "name": "eslint-plugin-react-hooks: build:compiler",
+      "description": "Build the compiler prerequisite for hook lint tests.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:compiler"
+      ],
+      "cwd": "packages/eslint-plugin-react-hooks",
+      "icon": "Package"
+    },
+    {
+      "id": "eslint-plugin-react-hooks-test",
+      "name": "eslint-plugin-react-hooks: test",
+      "description": "Run Jest tests for eslint-plugin-react-hooks (after building compiler).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "packages/eslint-plugin-react-hooks",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-devtools-core-build",
+      "name": "react-devtools-core: build (all)",
+      "description": "Build backend and standalone bundles.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/react-devtools-core",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-core-build-backend",
+      "name": "react-devtools-core: build:backend",
+      "description": "Build devtools backend bundle.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:backend"
+      ],
+      "cwd": "packages/react-devtools-core",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-core-build-standalone",
+      "name": "react-devtools-core: build:standalone",
+      "description": "Build devtools standalone bundle.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:standalone"
+      ],
+      "cwd": "packages/react-devtools-core",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-extensions-build",
+      "name": "react-devtools-extensions: build",
+      "description": "Build browser extensions for Chrome, Firefox, and Edge.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/react-devtools-extensions",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-extensions-build-local",
+      "name": "react-devtools-extensions: build:local",
+      "description": "Build development (local) versions of extensions.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:local"
+      ],
+      "cwd": "packages/react-devtools-extensions",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-extensions-test-chrome",
+      "name": "react-devtools-extensions: test:chrome",
+      "description": "Run Chrome extension tests.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:chrome"
+      ],
+      "cwd": "packages/react-devtools-extensions",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-devtools-extensions-test-firefox",
+      "name": "react-devtools-extensions: test:firefox",
+      "description": "Run Firefox extension tests.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:firefox"
+      ],
+      "cwd": "packages/react-devtools-extensions",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-devtools-extensions-test-edge",
+      "name": "react-devtools-extensions: test:edge",
+      "description": "Run Edge extension tests.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:edge"
+      ],
+      "cwd": "packages/react-devtools-extensions",
+      "icon": "TestTube"
+    },
+    {
+      "id": "react-devtools-fusebox-build",
+      "name": "react-devtools-fusebox: build",
+      "description": "Build devtools fusebox frontend.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/react-devtools-fusebox",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-inline-build",
+      "name": "react-devtools-inline: build",
+      "description": "Build devtools inline bundle.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/react-devtools-inline",
+      "icon": "Package"
+    },
+    {
+      "id": "react-devtools-inline-test-e2e",
+      "name": "react-devtools-inline: test:e2e",
+      "description": "Run Playwright E2E tests for devtools inline.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:e2e"
+      ],
+      "cwd": "packages/react-devtools-inline",
+      "icon": "TestTube"
+    },
+    {
+      "id": "eslint-v6-build",
+      "name": "eslint-v6: build",
+      "description": "Build ESLint v6 fixture and install.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/eslint-v6",
+      "icon": "Package"
+    },
+    {
+      "id": "eslint-v6-lint",
+      "name": "eslint-v6: lint",
+      "description": "Run ESLint against fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "fixtures/eslint-v6",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "eslint-v7-build",
+      "name": "eslint-v7: build",
+      "description": "Build ESLint v7 fixture and install.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/eslint-v7",
+      "icon": "Package"
+    },
+    {
+      "id": "eslint-v7-lint",
+      "name": "eslint-v7: lint",
+      "description": "Run ESLint against fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "fixtures/eslint-v7",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "eslint-v8-build",
+      "name": "eslint-v8: build",
+      "description": "Build ESLint v8 fixture and install.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/eslint-v8",
+      "icon": "Package"
+    },
+    {
+      "id": "eslint-v8-lint",
+      "name": "eslint-v8: lint",
+      "description": "Run ESLint against fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "fixtures/eslint-v8",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "eslint-v9-build",
+      "name": "eslint-v9: build",
+      "description": "Build ESLint v9 fixture and install.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "fixtures/eslint-v9",
+      "icon": "Package"
+    },
+    {
+      "id": "eslint-v9-lint",
+      "name": "eslint-v9: lint",
+      "description": "Type-check and lint ESLint v9 fixture.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "fixtures/eslint-v9",
+      "icon": "CheckCircle"
+    }
+  ]
+}
